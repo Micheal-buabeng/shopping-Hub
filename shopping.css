@@ -1,0 +1,171 @@
+body {
+  background-image: linear-gradient(to right, rgb(57, 55, 55), rgb(83, 82, 82), rgba(187, 185, 185, 0.773));
+  width: 100%;
+  height: 100vh;
+
+
+}
+
+a {
+  color: whitesmoke;
+
+  text-decoration: none;
+  font-size: 1rem;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+.btn {
+  background-color: rgba(22, 22, 22, 0.584);
+  width: 120px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 4px 4px 4px rgb(154, 149, 149);
+  border-radius: 10px;
+
+
+
+}
+
+h1 {
+  color: whitesmoke;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+
+
+}
+
+.btn:hover {
+  background-color: rgb(104, 103, 103);
+  transition: 0.4s;
+  font-weight: bold;
+}
+
+.top-view {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  background-color: rgba(107, 106, 106, 0.735);
+}
+
+.btn-box {
+  display: flex;
+  gap: 10px;
+}
+
+.active.searchbar-container {
+  width: 50px;
+  transition: width 1.1s;
+}
+
+.active input {
+  width: 0;
+}
+
+.active .microphone {
+  width: 0;
+  transition: width 1.5s;
+}
+
+input {
+  width: 300px;
+  height: 30px;
+  background-color: transparent;
+  border-color: transparent;
+  outline: none;
+  color: white;
+  font-size: 1rem;
+  margin-left: 40px;
+
+}
+
+input::placeholder {
+  color: whitesmoke;
+  font-size: 1rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: bold;
+  padding-left: 7px;
+
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.magnifier {
+  position: absolute;
+  padding: 10px;
+  cursor: pointer;
+  left: 5px;
+  top: 10px;
+
+}
+
+.microphone {
+  position: absolute;
+  right: 5px;
+  top: 20px;
+  cursor: pointer;
+
+
+
+}
+
+.searchbar-container {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  padding: 5px;
+  box-shadow: 6px 6px 4px rgba(0, 0, 0, 0.2);
+  width: 400px;
+  height: 50px;
+  border-radius: 5px;
+  position: relative;
+  transition: width 1.1s;
+}
+
+.box {
+  width: 200px;
+  height: 200px;
+
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+
+
+}
+
+.main-box {
+  display: flex;
+  margin-top: 10%;
+  margin-left: 10%;
+  max-width: 1000px;
+  justify-content: space-around;
+  background-color: rgb(133, 131, 131);
+  padding: 2%;
+  box-shadow: 4px 4px 4px 5px;
+
+
+}
+
+.main-box2{
+  display: flex;
+  margin-top: 5%;
+  margin-left: 10%;
+  max-width: 1000px;
+  justify-content: space-around;
+  background-color: rgb(133, 131, 131);
+  padding: 2%;
+  box-shadow: 4px 4px 4px 5px;
+
+
+}
