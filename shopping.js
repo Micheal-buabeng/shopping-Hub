@@ -1,9 +1,36 @@
 const magnifierEl = document.querySelector('.magnifier');
-const barEl = document.querySelector('.searchbar-container')
+const barEl = document.querySelector('.searchbar-container');
+const searchInputEl = barEl ? barEl.querySelector('input') : null;
 
-magnifierEl.addEventListener("click", (event) => {
-    barEl.classList.toggle("active")
-})
+if (magnifierEl && barEl) {
+    magnifierEl.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isActive = barEl.classList.contains("active");
+
+        if (!isActive) {
+            barEl.classList.add("active");
+            if (searchInputEl) {
+                searchInputEl.focus();
+            }
+        } else {
+            barEl.classList.remove("active");
+        }
+    });
+
+    barEl.addEventListener("click", (event) => {
+        if (!barEl.classList.contains("active")) {
+            barEl.classList.add("active");
+            if (searchInputEl) {
+                searchInputEl.focus();
+            }
+        }
+        event.stopPropagation();
+    });
+
+    document.addEventListener("click", () => {
+        barEl.classList.remove("active");
+    });
+}
 
 
 
@@ -799,6 +826,65 @@ function calculation(){
 
     cartNum.innerHTML=cart.map((x)=>x.item).reduce((x,y)=>x+y,0)
 }
+
+function scrollRow(row, direction) {
+    const card = row.querySelector(".box, .box-1, .container");
+    const cardWidth = card ? card.getBoundingClientRect().width : row.clientWidth * 0.7;
+    const gap = 24;
+
+    row.scrollBy({
+        left: direction * (cardWidth + gap),
+        behavior: "smooth"
+    });
+}
+
+function updateRowArrowState(row, leftBtn, rightBtn) {
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    leftBtn.disabled = row.scrollLeft <= 4;
+    rightBtn.disabled = row.scrollLeft >= maxScroll - 4;
+}
+
+function setupRowScroller(row) {
+    if (!row || row.parentElement.classList.contains("row-scroller")) {
+        return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "row-scroller";
+
+    row.parentNode.insertBefore(wrapper, row);
+    wrapper.appendChild(row);
+
+    const leftBtn = document.createElement("button");
+    leftBtn.className = "row-scroll-btn row-scroll-left";
+    leftBtn.type = "button";
+    leftBtn.setAttribute("aria-label", "Scroll products left");
+    leftBtn.innerHTML = "&#10094;";
+
+    const rightBtn = document.createElement("button");
+    rightBtn.className = "row-scroll-btn row-scroll-right";
+    rightBtn.type = "button";
+    rightBtn.setAttribute("aria-label", "Scroll products right");
+    rightBtn.innerHTML = "&#10095;";
+
+    wrapper.appendChild(leftBtn);
+    wrapper.appendChild(rightBtn);
+
+    leftBtn.addEventListener("click", () => scrollRow(row, -1));
+    rightBtn.addEventListener("click", () => scrollRow(row, 1));
+
+    row.addEventListener("scroll", () => updateRowArrowState(row, leftBtn, rightBtn));
+    window.addEventListener("resize", () => updateRowArrowState(row, leftBtn, rightBtn));
+
+    updateRowArrowState(row, leftBtn, rightBtn);
+}
+
+function setupAllRowScrollers() {
+    const rows = document.querySelectorAll(".main-box, .main-box2, .main-box3, .womenbox, .womenbox2");
+    rows.forEach(setupRowScroller);
+}
+
+setupAllRowScrollers();
 
 
 
