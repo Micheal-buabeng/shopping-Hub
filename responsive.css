@@ -331,3 +331,60 @@
     padding: 2px 6px;
   }
 }
+
+@media (max-width: 360px) {
+  body {
+    padding-top: 268px;
+  }
+
+  .top-view {
+    gap: 4px;
+    padding: 8px 8px 10px;
+  }
+
+  .brand-logo {
+    padding: 2px;
+    gap: 0;
+    border-radius: 50%;
+  }
+
+  .brand-logo-text {
+    display: none;
+  }
+
+  .brand-logo-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 0.74rem;
+  }
+
+  .btn-box {
+    gap: 4px;
+  }
+
+  .btn-box > div:nth-child(3) {
+    margin-right: 4px;
+  }
+
+  .btn {
+    width: 56px;
+    height: 34px;
+    font-size: 0.67rem;
+    padding-inline: 2px;
+  }
+
+  .btn span {
+    white-space: nowrap;
+  }
+
+  .searchbar-container,
+  .searchbar-container.active {
+    margin-top: 3px;
+    height: 38px;
+  }
+
+  .searchbar-container input,
+  .searchbar-container.active input {
+    font-size: 0.82rem;
+  }
+}
