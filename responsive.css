@@ -7,22 +7,27 @@
   }
 
   .top-view {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto auto auto;
     justify-items: start;
     gap: 10px;
     padding: 10px 14px;
   }
 
   .intro {
-    width: 100%;
+    width: auto;
     justify-content: flex-start;
   }
 
   .btn-box {
-    width: 100%;
+    width: auto;
     justify-content: flex-start;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px;
+  }
+
+  .search-row {
+    width: auto;
+    justify-content: flex-start;
   }
 
   .searchbar-container {
@@ -170,46 +175,77 @@
 
   .top-view {
     grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "intro nav"
+      "search search";
     align-items: center;
     gap: 6px;
     padding: 10px 10px 12px;
   }
 
   .intro {
+    grid-area: intro;
     width: auto;
   }
 
   .brand-logo {
-    transform: scale(0.84);
-    transform-origin: left top;
+    transform: none;
+    transform-origin: left center;
+    padding: 2px 6px 2px 2px;
+    gap: 5px;
+    border-radius: 999px;
+    flex: 0 0 auto;
+  }
+
+  .brand-logo-text {
+    display: inline;
+    font-size: 0.56rem;
+    letter-spacing: 0.8px;
+  }
+
+  .brand-logo-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.76rem;
   }
 
   .btn-box {
+    grid-area: nav;
     justify-content: flex-start;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    width: 100%;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: auto;
+    justify-self: center;
   }
 
-  .btn-box > div:not(.searchbar-container) {
+  .btn-box > div {
     flex: 0 0 auto;
   }
 
   .btn-box > div:nth-child(3) {
-    margin-right: 8px;
+    margin-right: 6px;
   }
 
   .btn {
-    width: 68px;
-    height: 36px;
-    font-size: 0.74rem;
-    padding-inline: 4px;
+    width: 60px;
+    height: 34px;
+    font-size: 0.68rem;
+    padding-inline: 2px;
+  }
+
+  .btn span {
+    white-space: nowrap;
+  }
+
+  .search-row {
+    grid-area: search;
+    width: 100%;
+    justify-self: stretch;
   }
 
   .searchbar-container,
   .searchbar-container.active {
-    order: 10;
     flex: 0 0 100%;
     width: 100%;
     max-width: none;
@@ -343,13 +379,15 @@
   }
 
   .brand-logo {
-    padding: 2px;
-    gap: 0;
-    border-radius: 50%;
+    padding: 2px 5px 2px 2px;
+    gap: 4px;
+    border-radius: 999px;
   }
 
   .brand-logo-text {
-    display: none;
+    display: inline;
+    font-size: 0.48rem;
+    letter-spacing: 0.55px;
   }
 
   .brand-logo-mark {
@@ -360,6 +398,7 @@
 
   .btn-box {
     gap: 4px;
+    width: auto;
   }
 
   .btn-box > div:nth-child(3) {

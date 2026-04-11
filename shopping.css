@@ -64,7 +64,7 @@ h1 {
 
 .top-view {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   justify-content: start;
   position: fixed;
@@ -86,11 +86,17 @@ h1 {
   justify-content: center;
   align-items: center;
   justify-self: center;
-  width: 100%;
+  width: auto;
 }
 
 .btn-box > div {
   display: flex;
+}
+
+.search-row {
+  display: flex;
+  justify-self: end;
+  align-items: center;
 }
 
 .searchbar-container {
@@ -109,7 +115,7 @@ h1 {
   justify-self: start;
   cursor: pointer;
   flex: 0 0 auto;
-  margin-left: 6px;
+  margin-left: 0;
 }
 
 .searchbar-container:hover {
