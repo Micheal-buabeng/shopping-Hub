@@ -1,0 +1,276 @@
+/* ================================================
+   RESPONSIVE.CSS — Shopping Hub Media Queries
+   Add AFTER shopping.css in your HTML head:
+   <link rel="stylesheet" href="responsive.css">
+   ================================================ */
+
+
+/* ==============================
+   ALL PHONES (max-width: 768px)
+   ============================== */
+@media (max-width: 768px) {
+
+  /* Prevent content hiding under bottom cart bar */
+  body {
+    padding-bottom: 100px;
+  }
+
+  /* ---- NAVBAR: stack into 3 rows ---- */
+  .top-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 12px;
+    gap: 5px;
+    z-index: 999;
+    background-color: rgba(70, 68, 68, 0.97);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .intro h1 {
+    font-size: 0.68rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .btn {
+    width: 60px;
+    height: 28px;
+    font-size: 0.62rem;
+    flex-shrink: 0;
+  }
+
+  .btn-box {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .searchbar-container {
+    width: 100%;
+    height: 34px;
+    box-sizing: border-box;
+  }
+
+  input {
+    width: 100%;
+    margin-left: 28px;
+    font-size: 0.78rem;
+  }
+
+  /* Push all content below fixed navbar */
+  .men-box,
+  .women-box {
+    margin-top: 148px;
+  }
+
+  /* ---- MAIN BOXES: keep flex row, stack vertically ---- */
+  .main-box,
+  .main-box2,
+  .main-box3,
+  .womenbox,
+  .womenbox2 {
+    display: flex;
+    flex-direction: row;        /* 4 cards side by side */
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px;
+    margin-left: 2%;
+    margin-right: 2%;
+    margin-top: 4%;
+    padding: 8px 6px;
+    box-sizing: border-box;
+    background-color: rgb(133, 131, 131);
+    box-shadow: 4px 4px 4px 5px;
+    overflow: hidden;
+  }
+
+  /* ---- PRODUCT CARDS: each takes 1/4 of the row ---- */
+  .box,
+  .box-1,
+  .container,
+  .container1 {
+    width: 23%;           /* 4 cards fit in one row */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  /* Image: small but visible */
+  .image {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+  }
+
+  /* Product name */
+  h3 {
+    font-size: 0.55rem;
+    margin: 3px 0 1px 0;
+    line-height: 1.2;
+  }
+
+  /* Comment / description */
+  p {
+    font-size: 0.5rem;
+    margin: 1px 0;
+    line-height: 1.2;
+  }
+
+  /* Price */
+  .price {
+    font-size: 0.52rem;
+    margin: 1px 0;
+  }
+
+  /* Counter: - 0 + */
+  .counter {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 0;
+    margin-top: 3px;
+    background-image: linear-gradient(
+      to right,
+      rgb(53, 53, 53),
+      rgb(65, 65, 65),
+      rgb(60, 59, 59)
+    );
+  }
+
+  .counter p {
+    font-size: 0.75rem;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  /* ---- CART SIDEBAR → BOTTOM BAR ---- */
+  .cartItems {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    height: 85px;
+    background-color: grey;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6px 20px;
+    box-sizing: border-box;
+    z-index: 998;
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .cartItems > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .side-bar-content {
+    width: 68px;
+    height: 68px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 255, 255, 0.707);
+    box-shadow: 2px 2px 2px 3px;
+  }
+
+  .side-bar-content img,
+  .cart-image {
+    width: 28px;
+  }
+
+  .cart-num {
+    font-size: 0.58rem;
+    padding: 3px 5px;
+  }
+}
+
+
+/* ==============================
+   TABLET (769px to 1024px)
+   ============================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .top-view {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .intro h1 {
+    font-size: 1rem;
+  }
+
+  .searchbar-container {
+    width: 240px;
+  }
+
+  input {
+    width: 150px;
+  }
+
+  .main-box,
+  .main-box2,
+  .main-box3,
+  .womenbox,
+  .womenbox2 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-left: 3%;
+    margin-right: 13%;
+    padding: 15px;
+  }
+
+  .box,
+  .box-1,
+  .container,
+  .container1 {
+    width: 45%;
+  }
+
+  .image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+  }
+
+  .cartItems {
+    width: 10%;
+  }
+
+  .side-bar-content {
+    width: 75px;
+    height: 75px;
+    margin-left: 5px;
+  }
+}
