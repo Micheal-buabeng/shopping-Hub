@@ -1,10 +1,47 @@
 const magnifierEl = document.querySelector('.magnifier');
 const barEl = document.querySelector('.searchbar-container');
 const searchInputEl = barEl ? barEl.querySelector('input') : null;
+const cartPanelEl = document.getElementById("cart-panel");
+const cartToggleEl = document.getElementById("cart-toggle");
+
+function isMobileLayout() {
+    return window.matchMedia("(max-width: 640px)").matches;
+}
+
+function syncSearchForViewport() {
+    if (!barEl) {
+        return;
+    }
+
+    if (isMobileLayout()) {
+        barEl.classList.add("active");
+    } else {
+        barEl.classList.remove("active");
+    }
+}
+
+function setCartCollapsed(collapsed) {
+    document.body.classList.toggle("cart-collapsed", collapsed);
+
+    if (cartToggleEl) {
+        cartToggleEl.innerHTML = collapsed ? "&#10094;" : "&#10095;";
+        cartToggleEl.setAttribute("aria-expanded", String(!collapsed));
+        cartToggleEl.setAttribute("aria-label", collapsed ? "Show cart panel" : "Hide cart panel");
+    }
+}
 
 if (magnifierEl && barEl) {
     magnifierEl.addEventListener("click", (event) => {
         event.stopPropagation();
+
+        if (isMobileLayout()) {
+            barEl.classList.add("active");
+            if (searchInputEl) {
+                searchInputEl.focus();
+            }
+            return;
+        }
+
         const isActive = barEl.classList.contains("active");
 
         if (!isActive) {
@@ -28,8 +65,14 @@ if (magnifierEl && barEl) {
     });
 
     document.addEventListener("click", () => {
+        if (isMobileLayout()) {
+            return;
+        }
         barEl.classList.remove("active");
     });
+
+    syncSearchForViewport();
+    window.addEventListener("resize", syncSearchForViewport);
 }
 
 
@@ -885,6 +928,48 @@ function setupAllRowScrollers() {
 }
 
 setupAllRowScrollers();
+
+function setupCartGestures() {
+    if (!cartPanelEl) {
+        return;
+    }
+
+    if (cartToggleEl) {
+        cartToggleEl.addEventListener("click", () => {
+            const isCollapsed = document.body.classList.contains("cart-collapsed");
+            setCartCollapsed(!isCollapsed);
+        });
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    document.addEventListener("touchstart", (event) => {
+        const touch = event.changedTouches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+    }, { passive: true });
+
+    document.addEventListener("touchend", (event) => {
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - touchStartX;
+        const deltaY = touch.clientY - touchStartY;
+
+        if (Math.abs(deltaY) > 60 || Math.abs(deltaX) < 50) {
+            return;
+        }
+
+        if (deltaX > 0) {
+            setCartCollapsed(true);
+        }
+
+        if (deltaX < 0) {
+            setCartCollapsed(false);
+        }
+    }, { passive: true });
+}
+
+setupCartGestures();
 
 
 

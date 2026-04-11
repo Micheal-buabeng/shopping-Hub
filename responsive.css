@@ -165,40 +165,62 @@
 
 @media (max-width: 640px) {
   body {
-    padding-top: 262px;
+    padding-top: 276px;
   }
 
   .top-view {
+    grid-template-columns: auto 1fr;
+    align-items: start;
     gap: 8px;
+    padding: 10px 10px 12px;
+  }
+
+  .intro {
+    width: auto;
+  }
+
+  .brand-logo {
+    transform: scale(0.88);
+    transform-origin: left top;
   }
 
   .btn-box {
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
+    width: 100%;
   }
 
   .btn {
-    width: 84px;
-    height: 38px;
-    font-size: 0.82rem;
+    width: 74px;
+    height: 36px;
+    font-size: 0.78rem;
   }
 
-  .searchbar-container {
-    width: 42px;
-    height: 38px;
-  }
-
+  .searchbar-container,
   .searchbar-container.active {
-    width: calc(100vw - 34px);
+    order: 10;
+    flex: 0 0 100%;
+    width: 100%;
     max-width: none;
+    height: 40px;
+    margin-left: 0;
+    border-radius: 10px;
   }
 
+  .searchbar-container input,
   .searchbar-container.active input {
-    width: calc(100% - 56px);
+    width: calc(100% - 58px);
     margin-left: 32px;
+    opacity: 1;
+    pointer-events: auto;
     font-size: 0.88rem;
   }
 
   .magnifier {
+    left: 16px;
+    transform: translateY(-50%);
     width: 18px;
     height: 18px;
   }
@@ -207,10 +229,12 @@
     right: 10px;
     width: 18px !important;
     height: 18px;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .floating-brand-title {
-    top: 186px;
+    top: 194px;
     font-size: clamp(0.92rem, 4.2vw, 1.15rem);
     letter-spacing: 0.8px;
   }
@@ -224,6 +248,7 @@
     margin: 12px 1.5% 0;
     gap: 8px;
     padding: 8px;
+    overflow-x: hidden;
   }
 
   .main-box > .box,
@@ -232,7 +257,8 @@
   .main-box3 > .box,
   .womenbox > .container,
   .womenbox2 > .container {
-    flex: 0 0 150px;
+    flex: 0 0 calc((100% - 8px) / 2);
+    min-width: 0;
   }
 
   .image {
@@ -255,11 +281,23 @@
   }
 
   .cartItems {
-    width: 86px;
-    top: 230px;
+    width: 84px;
+    top: 246px;
     right: 8px;
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+
+  .cart-toggle {
+    top: 304px;
+    right: 88px;
+    width: 30px;
+    height: 30px;
+    font-size: 0.86rem;
+  }
+
+  body.cart-collapsed .cart-toggle {
+    right: 6px;
   }
 
   .cartItems > div {

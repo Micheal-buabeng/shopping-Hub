@@ -473,6 +473,41 @@ p {
   z-index: 990;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(8px);
+  transition: transform 0.3s ease;
+}
+
+.cart-toggle {
+  position: fixed;
+  top: 330px;
+  right: 126px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(214, 188, 133, 0.45);
+  border-radius: 50%;
+  background-color: rgba(25, 27, 31, 0.92);
+  color: #f3dfb3;
+  font-size: 1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 991;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.34);
+  transition: right 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cart-toggle:hover {
+  background-color: rgba(55, 60, 68, 0.95);
+  transform: scale(1.05);
+}
+
+body.cart-collapsed .cartItems {
+  transform: translateX(calc(100% + 24px));
+}
+
+body.cart-collapsed .cart-toggle {
+  right: 8px;
 }
 
 .cartItems > div {
